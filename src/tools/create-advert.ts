@@ -24,7 +24,7 @@ const schema = {
   lon: z.number().optional().describe("Longitude for map pin"),
   images: z.array(z.string()).optional().describe("Array of image URLs"),
   attributes: z
-    .record(z.union([z.string(), z.number(), z.boolean()]))
+    .record(z.string(), z.union([z.string(), z.number(), z.boolean()]))
     .optional()
     .describe("Category-specific attributes (key-value pairs)"),
   contact_name: z.string().optional().describe("Contact person name"),

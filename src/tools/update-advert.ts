@@ -24,7 +24,7 @@ const schema = {
   lon: z.number().optional().describe("New longitude"),
   images: z.array(z.string()).optional().describe("New image URLs (replaces existing)"),
   attributes: z
-    .record(z.union([z.string(), z.number(), z.boolean()]))
+    .record(z.string(), z.union([z.string(), z.number(), z.boolean()]))
     .optional()
     .describe("Updated attributes"),
   contact_name: z.string().optional().describe("Contact person name"),
