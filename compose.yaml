@@ -1,0 +1,30 @@
+services:
+  olx-mcp:
+    image: ghcr.io/tkupcewicz/olx-mcp:latest
+    # build: .                  # uncomment to build locally instead of pulling the published image
+    container_name: olx-mcp
+    restart: unless-stopped
+    ports:
+      - "8300:8300"
+    environment:
+      NODE_ENV: production
+      OLX_DEFAULT_COUNTRY: pl
+      OLX_DB_PATH: data/olx-mcp.db
+      MCP_HTTP_PORT: "8300"
+      # The MCP SDK requires an HTTPS issuer URL; the server itself listens on HTTP.
+      # Plain-HTTP/LAN use: an https:// URL here satisfies the SDK (it is metadata only).
+      # For real OLX OAuth (advert tools): run behind a TLS reverse proxy and use that URL.
+      MCP_SERVER_URL: https://localhost:8300
+      # OLX_CLIENT_ID: ""
+      # OLX_CLIENT_SECRET: ""
+      # OLX_API_KEY: ""
+    volumes:
+      # container runs as non-root `node` (uid 1000); make sure the host dir is writable by it:
+      #   mkdir -p data && sudo chown -R 1000:1000 data
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8300/').catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
